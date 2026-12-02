@@ -1,0 +1,10 @@
+post_install() {
+  local service_bin=/opt/NinjaDesktop/resources/bin/ninja-service
+  if [[ -x "$service_bin" ]]; then
+    "$service_bin" cleanup-legacy || true
+  fi
+}
+
+post_upgrade() {
+  post_install
+}

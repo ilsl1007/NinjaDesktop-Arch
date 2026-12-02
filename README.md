@@ -1,41 +1,45 @@
 # NinjaDesktop for Arch Linux
 
-将 NinjaDesktop **1.0.6** 的官方 amd64 DEB 重新打包为 Arch Linux / CachyOS 可安装的软件包，已在 CachyOS 上验证可用。
+将 NinjaDesktop **1.0.11** 的 amd64 DEB 打包为适用于 Arch Linux / CachyOS 的安装包。此前的 1.0.6 包已在 CachyOS 上验证可用；1.0.11 已检查包内容和依赖，尚未验证实际运行。
 
-源仓库：[kachetong1314/ninja](https://github.com/kachetong1314/ninja)。
+源仓库：[kachetong1314/ninja](https://github.com/kachetong1314/ninja)。本仓库为非官方打包仓库。
 
 - 架构：`x86_64`
-- 软件版本：`1.0.6`
-- Arch 包版本：`1.0.6-2`（`-2` 为本地打包修订号，下载文件名省略此修订号）
-
-这是非官方打包仓库；软件版权归原作者所有。
+- 软件版本：`1.0.11`
+- Arch 包版本：`1.0.11-1`
 
 ## 下载与安装
 
-[下载安装包](https://github.com/ilsl1007/NinjaDesktop-Arch/releases/download/ninjadesktop-1.0.6-arch2/ninjadesktop-electron-1.0.6-x86_64.pkg.tar.zst) · [Release 页面](https://github.com/ilsl1007/NinjaDesktop-Arch/releases/tag/ninjadesktop-1.0.6-arch2)
+[下载安装包](https://github.com/ilsl1007/NinjaDesktop-Arch/releases/download/ninjadesktop-1.0.11-arch1/ninjadesktop-electron-1.0.11-1-x86_64.pkg.tar.zst) · [Release 页面](https://github.com/ilsl1007/NinjaDesktop-Arch/releases/tag/ninjadesktop-1.0.11-arch1)
 
 ```bash
-# 下载 Arch 安装包
-curl -fLO https://github.com/ilsl1007/NinjaDesktop-Arch/releases/download/ninjadesktop-1.0.6-arch2/ninjadesktop-electron-1.0.6-x86_64.pkg.tar.zst
+# 下载安装包
+curl -fLO https://github.com/ilsl1007/NinjaDesktop-Arch/releases/download/ninjadesktop-1.0.11-arch1/ninjadesktop-electron-1.0.11-1-x86_64.pkg.tar.zst
 
-# 下载校验文件并核对安装包
-curl -fLO https://github.com/ilsl1007/NinjaDesktop-Arch/releases/download/ninjadesktop-1.0.6-arch2/SHA256SUMS
+# 下载校验文件并校验安装包
+curl -fLO https://github.com/ilsl1007/NinjaDesktop-Arch/releases/download/ninjadesktop-1.0.11-arch1/SHA256SUMS
 sha256sum -c SHA256SUMS
 
-# 安装软件，按提示确认依赖
-sudo pacman -U ./ninjadesktop-electron-1.0.6-x86_64.pkg.tar.zst
+# 安装或更新软件
+sudo pacman -U ./ninjadesktop-electron-1.0.11-1-x86_64.pkg.tar.zst
 
 # 启动软件，也可以从应用菜单打开 NinjaDesktop
 /opt/NinjaDesktop/ninjadesktop-electron
 ```
 
-## 本次打包修正
+## 自行打包
 
-- 移除错误的 `gtk` 依赖，保留 `gtk3`，补充 `libsecret`。
-- 修复 debtap 转坏的安装脚本注释和提前返回语句。
-- 重建包内校验清单 `.MTREE`，将归档属主设为 root。
+将 `NinjaDesktop-1.0.11-linux-amd64.deb` 放进本仓库目录，然后执行：
 
-软件二进制来自原始 DEB，未修改软件源码。需要自行打包时，参见[中文命令清单](docs/BUILD.md)。
+```bash
+# 安装 Arch 打包工具
+sudo pacman -S --needed base-devel binutils libarchive
+
+# 验证 DEB 的 SHA-256 并生成 Arch 包
+makepkg
+```
+
+构建步骤和 DEB 校验值记录在 [PKGBUILD](PKGBUILD) 中。`makepkg` 会检查运行依赖是否已安装。旧版 1.0.6 的 debtap 步骤保留在[旧版打包说明](docs/BUILD.md)中。
 
 ## 登录提示代理连接被拒绝
 
